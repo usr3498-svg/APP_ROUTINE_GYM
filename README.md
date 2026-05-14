@@ -1,35 +1,30 @@
-# GymFlow
+# 🏋️ GymFlow — App de Rutinas de Gimnasio
 
-A clean, minimal workout routine manager built with Next.js, Tailwind CSS, and SQLite.
-
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square)
-![SQLite](https://img.shields.io/badge/SQLite-native-green?style=flat-square)
+App de gestión de rutinas de gimnasio construida con **Next.js 14 (App Router)**, **Tailwind CSS** y **SQLite** mediante `better-sqlite3`.
 
 ---
 
-## Requirements
+## 🚀 Instalación y ejecución
 
-- **Node.js 22+** (uses the built-in `node:sqlite` module)
-- npm
+### Requisitos
+- Node.js 18+ (recomendado: 20 LTS)
+- npm o yarn
 
----
-
-## Getting Started
+### Pasos
 
 ```bash
-# 1. Install dependencies
+# 1. Instalar dependencias
 npm install
 
-# 2. Start the dev server
+# 2. Iniciar en modo desarrollo
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-The `gym.db` database file is created automatically on first run — no setup needed.
+La base de datos `gym.db` se creará automáticamente en la raíz del proyecto en el primer arranque.
 
-### Production build
+### Producción
 
 ```bash
 npm run build
@@ -38,77 +33,101 @@ npm start
 
 ---
 
-## Features
-
-- **Create, edit, and delete** workout routines
-- **Filter by muscle group** from the sidebar
-- **Search** by title or description
-- **10 muscle groups** — Chest, Back, Shoulders, Biceps, Triceps, Legs, Glutes, Core, Full Body, Cardio
-- **Dark premium UI** inspired by Notion and Linear
-- **Responsive grid** — adapts from 1 to 4 columns
-- Client-side and server-side **validation**
-- **Loading states** and empty state screens
-
----
-
-## Project Structure
+## 🗂 Estructura del proyecto
 
 ```
 gym-routines/
 ├── app/
-│   ├── api/routines/
-│   │   ├── route.ts          # GET (list) · POST (create)
-│   │   └── [id]/route.ts     # GET · PUT · DELETE by ID
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx              # Main page with all UI logic
+│   ├── api/
+│   │   └── routines/
+│   │       ├── route.ts          # GET (lista) + POST (crear)
+│   │       └── [id]/
+│   │           └── route.ts      # GET · PUT · DELETE por ID
+│   ├── globals.css               # Estilos globales + fuentes
+│   ├── layout.tsx                # Root layout
+│   └── page.tsx                  # Página principal (CRUD completo)
 │
 ├── components/
-│   ├── Sidebar.tsx           # Muscle group filters
-│   ├── RoutineCard.tsx       # Routine card with color badges
-│   ├── RoutineForm.tsx       # Create / edit form
-│   ├── Modal.tsx             # Reusable modal dialog
-│   ├── DeleteConfirm.tsx     # Delete confirmation
-│   └── icons.tsx             # Inline SVG icons
+│   ├── DeleteConfirm.tsx         # Modal de confirmación de borrado
+│   ├── icons.tsx                 # Iconos SVG inline
+│   ├── Modal.tsx                 # Modal reutilizable
+│   ├── RoutineCard.tsx           # Tarjeta de rutina
+│   ├── RoutineForm.tsx           # Formulario crear/editar
+│   └── Sidebar.tsx               # Sidebar con filtros
 │
-└── lib/
-    ├── db.ts                 # SQLite singleton + schema init
-    ├── types.ts              # Shared TypeScript types
-    └── validations.ts        # Payload validation helpers
+├── lib/
+│   ├── db.ts                     # Singleton SQLite + schema init
+│   ├── types.ts                  # Tipos TypeScript compartidos
+│   └── validations.ts            # Validaciones de payload
+│
+├── gym.db                        # Base de datos SQLite (auto-generada)
+├── next.config.js
+├── tailwind.config.ts
+└── tsconfig.json
 ```
 
 ---
 
-## API Endpoints
+## 📡 API Endpoints
 
-| Method   | Endpoint                          | Description              |
-|----------|-----------------------------------|--------------------------|
-| `GET`    | `/api/routines`                   | List all routines        |
-| `GET`    | `/api/routines?search=push`       | Search by title/description |
-| `GET`    | `/api/routines?muscle_group=Chest`| Filter by muscle group   |
-| `POST`   | `/api/routines`                   | Create a routine         |
-| `GET`    | `/api/routines/:id`               | Get a routine by ID      |
-| `PUT`    | `/api/routines/:id`               | Update a routine         |
-| `DELETE` | `/api/routines/:id`               | Delete a routine         |
+| Método   | Ruta                   | Descripción                        |
+|----------|------------------------|------------------------------------|
+| `GET`    | `/api/routines`        | Lista todas las rutinas            |
+| `GET`    | `/api/routines?search=texto` | Búsqueda por título/descripción |
+| `GET`    | `/api/routines?muscle_group=Pecho` | Filtro por grupo muscular |
+| `POST`   | `/api/routines`        | Crea una nueva rutina              |
+| `GET`    | `/api/routines/:id`    | Obtiene una rutina por ID          |
+| `PUT`    | `/api/routines/:id`    | Actualiza una rutina               |
+| `DELETE` | `/api/routines/:id`    | Elimina una rutina                 |
 
-**POST body example:**
+### Ejemplo POST `/api/routines`
+
 ```json
 {
-  "title": "Push Day — Chest & Triceps",
-  "description": "Bench press 4x8, Dips 3x12, Overhead press 3x10",
-  "muscle_group": "Chest"
+  "title": "Empuje — Pecho y Tríceps",
+  "description": "Press banca 4x8, Fondos 3x12, Press militar 3x10...",
+  "muscle_group": "Pecho"
 }
 ```
 
 ---
 
-## Tech Stack
+## 🗄 Esquema de base de datos
 
-| Tech         | Purpose                        |
-|--------------|--------------------------------|
-| Next.js 14   | Framework (App Router)         |
-| TypeScript   | Static typing                  |
-| Tailwind CSS | Utility-first styling          |
-| node:sqlite  | Built-in SQLite (Node 22+)     |
-| Syne         | Display font                   |
-| DM Sans      | Body font                      |
+```sql
+CREATE TABLE routines (
+  id           INTEGER PRIMARY KEY AUTOINCREMENT,
+  title        TEXT    NOT NULL CHECK(length(trim(title)) > 0),
+  description  TEXT    NOT NULL DEFAULT '',
+  muscle_group TEXT    NOT NULL,
+  created_at   TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+```
+
+---
+
+## ✨ Funcionalidades
+
+- **CRUD completo** — Crear, ver, editar y eliminar rutinas
+- **Sidebar con filtros** — Filtra por grupo muscular con contadores
+- **Búsqueda en tiempo real** — Por título y descripción (client-side)
+- **10 grupos musculares** — Pecho, Espalda, Hombros, Bíceps, Tríceps, Piernas, Glúteos, Core, Full Body, Cardio
+- **Validaciones** — Client-side y server-side con mensajes de error claros
+- **Loading states** — Spinner en carga inicial y en formularios
+- **Estado vacío** — Pantalla amigable cuando no hay rutinas
+- **Diseño premium** — Tema oscuro estilo Notion/Linear con acento lima eléctrico
+- **Responsive** — Grid adaptable de 1 a 4 columnas
+- **Animaciones** — Fade-in, slide-up y scale-in suaves
+
+---
+
+## 🛠 Stack técnico
+
+| Tecnología       | Rol                                  |
+|------------------|--------------------------------------|
+| Next.js 14       | Framework con App Router             |
+| TypeScript       | Tipado estático                      |
+| Tailwind CSS     | Estilos utilitarios                  |
+| better-sqlite3   | Base de datos SQLite síncrona        |
+| Syne             | Fuente display (titulares)           |
+| DM Sans          | Fuente body (texto)                  |

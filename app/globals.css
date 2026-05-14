@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ──────────────────────────────────────────────────────────
+   FUENTES: Syne (display) + DM Sans (body)
+   ────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
+
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Colores base */
+  --bg-base:   #08090d;
+  --bg-card:   #0e1016;
+  --bg-raised: #161820;
+  --bg-hover:  #1e2029;
+  --border:    rgba(255, 255, 255, 0.07);
+  --border-accent: rgba(212, 240, 76, 0.3);
+
+  /* Acento */
+  --lime:      #d4f04c;
+  --lime-dim:  rgba(212, 240, 76, 0.12);
+
+  /* Texto */
+  --text-primary:   #f4f5f7;
+  --text-secondary: #8b909e;
+  --text-muted:     #555a6a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar personalizado ───────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--bg-raised);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--bg-hover); }
+
+/* ── Selección de texto ────────────────────────────────────── */
+::selection {
+  background: var(--lime-dim);
+  color: var(--lime);
+}
+
+/* ── Utilidades extra ──────────────────────────────────────── */
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-body    { font-family: var(--font-body); }
+
+  /* Gradiente de texto con el acento lima */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--lime) 0%, #a8e63d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Borde sutil con gradiente */
+  .border-subtle {
+    border: 1px solid var(--border);
+  }
+
+  /* Tarjeta base */
+  .card-base {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .card-base:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    transform: translateY(-1px);
+  }
+
+  /* Input base */
+  .input-base {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 0.6rem 0.85rem;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .input-base:focus {
+    border-color: var(--lime);
+    box-shadow: 0 0 0 3px rgba(212, 240, 76, 0.1);
+  }
+
+  .input-base::placeholder { color: var(--text-muted); }
+}
